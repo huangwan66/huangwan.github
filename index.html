@@ -338,6 +338,36 @@
     transition: opacity .28s ease, transform .28s ease;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  /* ============ 音乐按钮 ============ */
+.music-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #FFE066;
+  box-shadow: 0 6px 16px rgba(255, 193, 7, 0.4);
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 999;
+  transition: transform 0.2s, background 0.3s;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.music-btn:active { transform: scale(0.9); }
+.music-btn.playing {
+  background: linear-gradient(135deg, #FFE066 0%, #FFB300 100%);
+  border-color: transparent;
+  animation: spin 4s linear infinite;
+}
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
 </style>
 </head>
 <body>
@@ -400,6 +430,8 @@
 <div class="toast" id="toast"></div>
 
 <audio id="bgm" src="./bgm.mp3" loop preload="auto"></audio>
+<!-- 音乐播放按钮 -->
+<button class="music-btn" id="musicBtn" aria-label="播放/暂停音乐">🎵</button>
 <script>
 (function () {
   'use strict';
@@ -456,26 +488,53 @@
     if (e.key === 'Enter' || e.keyCode === 13) checkGate();
   });
 
-  /* ==================== 背景音乐 ==================== */
-  var bgm = document.getElementById('bgm.mp3');
+  /* ==================== 背景音乐与按钮 ==================== */
+var bgm = document.getElementById('bgm');
+var musicBtn = document.getElementById('musicBtn');
 
-  function playBgm() {
-    if (!bgm) return;
-    bgm.volume = 0.6;
-    var p = bgm.play();
-    if (p && typeof p.catch === 'function') {
-      p.catch(function () {
-        var retry = function () {
-          bgm.play().catch(function () {});
-          document.removeEventListener('pointerdown', retry);
-          document.removeEventListener('touchstart', retry);
-        };
-        document.addEventListener('pointerdown', retry, { once: true });
-        document.addEventListener('touchstart', retry, { once: true });
-      });
-    }
+// 更新按钮图标和样式
+function updateMusicBtn() {
+  if (!bgm || !musicBtn) return;
+  if (bgm.paused) {
+    musicBtn.textContent = '🎵';
+    musicBtn.classList.remove('playing');
+  } else {
+    musicBtn.textContent = '⏸️';
+    musicBtn.classList.add('playing');
   }
+}
 
+// 播放背景音乐
+function playBgm() {
+  if (!bgm) return;
+  bgm.volume = 0.6;
+  var p = bgm.play();
+  if (p && typeof p.catch === 'function') {
+    p.catch(function () {
+      // 如果被浏览器拦截，用户点按钮会手动触发
+      updateMusicBtn(); 
+    });
+  }
+}
+
+// 按钮点击事件：切换播放/暂停
+if (musicBtn) {
+  musicBtn.addEventListener('click', function () {
+    if (!bgm) return;
+    if (bgm.paused) {
+      bgm.play().catch(function(){});
+    } else {
+      bgm.pause();
+    }
+  });
+}
+
+// 监听音频状态，保持图标与播放状态同步
+if (bgm) {
+  bgm.addEventListener('play', updateMusicBtn);
+  bgm.addEventListener('pause', updateMusicBtn);
+  updateMusicBtn(); // 初始化状态
+}
   /* ==================== 一级页面：倒计时 ==================== */
   var cdD = document.getElementById('cdD');
   var cdH = document.getElementById('cdH');
