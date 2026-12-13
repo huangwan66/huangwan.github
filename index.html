@@ -109,10 +109,11 @@
   }
   .big {
     font-size: clamp(44px, 13.5vw, 92px); font-weight: 900; line-height: 1.1; letter-spacing: .05em;
-    padding-right: .05em; background: linear-gradient(180deg, #FFE066 0%, #FFA000 100%);
+    -right: .05em; background: linear-gradient(180deg, #FFE066 0%, #FFA000 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent; animation: glow 3s ease-in-out infinite;
   }
   @keyframes glow { 0%, 100% { filter: drop-shadow(0 6px 14px rgba(255,180,0,.35)); } 50% { filter: drop-shadow(0 10px 26px rgba(255,180,0,.6)); } }
+  
   .cd-wrap {
     width: min(400px, 100%); margin-top: clamp(24px, 5vh, 48px); padding: 18px 18px 16px;
     background: #fff; border: 2px solid #FFEBB0; border-radius: 24px;
@@ -134,6 +135,7 @@
   }
   .cd-item span { display: block; font-size: clamp(20px, 6vw, 30px); font-weight: 800; color: #7A5A00; font-variant-numeric: tabular-nums; line-height: 1.15; }
   .cd-item small { font-size: 11px; color: #9A7A10; }
+
   .enter-btn {
     margin-top: clamp(22px, 4.5vh, 40px); min-width: 210px; padding: 16px 34px; border-radius: 999px;
     border: 3px solid #FFE066; background: #fff; color: #B08A00; font-size: 16px; font-weight: 700;
@@ -149,6 +151,62 @@
   }
   @keyframes pulse { 0%, 100% { transform: scale(1); box-shadow: 0 12px 28px rgba(255,179,0,.5); } 50% { transform: scale(1.04); box-shadow: 0 16px 36px rgba(255,179,0,.7); } }
 
+  /* 一级页面提示小字 */
+  .wait-text {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #B5A45A;
+    letter-spacing: 0.1em;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ============ 一级页面专属音乐播放器 ============ */
+  .music-player-lv1 {
+    width: min(320px, 100%);
+    margin-top: 20px;
+    background: #fff;
+    border: 2px solid #FFEBB0;
+    border-radius: 20px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 8px 24px rgba(255, 193, 7, 0.15);
+    position: relative;
+    z-index: 2;
+  }
+  .music-disc-lv1 {
+    width: 34px; height: 34px;
+    background: linear-gradient(135deg, #FFE066, #FFB300);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(255,179,0,0.3);
+    flex-shrink: 0; margin-right: 12px;
+  }
+  .music-disc-lv1.playing { animation: spinDisc 3s linear infinite; }
+  @keyframes spinDisc { 100% { transform: rotate(360deg); } }
+  .music-disc-lv1::after {
+    content: ''; width: 10px; height: 10px;
+    background: #fff; border-radius: 50%;
+  }
+  .music-info-lv1 { flex: 1; text-align: left; overflow: hidden; white-space: nowrap; }
+  .music-name-lv1 { font-size: 14px; font-weight: 700; color: #7A5A00; margin-bottom: 3px; overflow: hidden; text-overflow: ellipsis; }
+  .music-status-lv1 { font-size: 11px; color: #C79A00; }
+  .music-controls-lv1 { display: flex; align-items: center; gap: 12px; flex-shrink: 0; margin-left: 10px; }
+  .mc-btn-lv1 {
+    background: transparent; border: none; color: #C79A00; font-size: 18px;
+    cursor: pointer; transition: color 0.2s, transform 0.1s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mc-btn-lv1:hover { color: #FFB300; }
+  .mc-btn-lv1:active { transform: scale(0.85); }
+  .mc-btn-lv1.play-main-lv1 {
+    width: 36px; height: 36px; background: rgba(255, 200, 0, 0.15); border-radius: 50%;
+    color: #B08A00; font-size: 15px;
+  }
+
   /* ============ 第三屏：二级页面 ============ */
   #screen-lv2 {
     background: #0b0914; color: #fff; overflow: hidden;
@@ -157,7 +215,7 @@
   #screen-lv2.active { display: flex; }
 
   .glow-bg { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
-  .orb { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.55; animation: floatOrb 12s infinite alternate ease-in-out; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(100px); acity: 0.55; animation: floatOrb 12s infinite alternate ease-in-out; }
   .orb-1 { width: 300px; height: 300px; background: #FFD700; top: 5%; left: -10%; }
   .orb-2 { width: 400px; height: 400px; background: #FF8C00; bottom: -10%; right: -10%; animation-delay: -4s; }
   .orb-3 { width: 250px; height: 250px; background: #FFE066; bottom: 20%; left: 20%; animation-delay: -8s; }
@@ -194,7 +252,6 @@
   }
   .music-disc { width: 42px; height: 42px; background: linear-gradient(135deg, #333, #111); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #555; flex-shrink: 0; margin-right: 15px; }
   .music-disc.playing { animation: spinDisc 3s linear infinite; }
-  @keyframes spinDisc { 100% { transform: rotate(360deg); } }
   .music-disc::after { content: ''; width: 12px; height: 12px; background: #FFD700; border-radius: 50%; }
   .music-info { flex: 1; text-align: left; overflow: hidden; white-space: nowrap; }
   .music-name { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; }
@@ -222,7 +279,7 @@
   .bottom-greeting:active { transform: scale(0.92); color: rgba(255, 215, 0, 0.8); }
   @keyframes pulseOpacity { 0% { opacity: 0.4; } 100% { opacity: 1; } }
 
-  .bottom-countdown { position: relative; z-index: 10; width: 100%; max-width: 500px; margin: 0 auto; padding: 15px 20px 25px; text-align: center; }
+  .bottom-countdown { position: relative; z-index: 10; width: 100%; max-width: 500px; margin: 0 auto; padding: 15px 20px 25px;  text-align: center; }
   .countdown-inner {
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
     padding: 12px 20px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1);
@@ -237,7 +294,9 @@
     opacity: 0.3; transition: opacity 0.3s, transform 0.3s; animation: pulseStar 2s infinite alternate;
   }
   #secretDot:hover { opacity: 1; transform: scale(1.3); }
-  @keyframes pulseStar { 0% { filter: drop-shadow(0 0 2px #FFD700); opacity: 0.3; } 100% { filter: drop-shadow(0 0 10px #FFD700); opacity: 0.8; } }  /* ============ 通用弹窗 ============ */
+  @keyframes pulseStar { 0% { filter: drop-shadow(0 0 2px #FFD700); opacity: 0.3; } 100% { filter: drop-shadow(0 0 10px #FFD700); opacity: 0.8; } }
+
+  /* ============ 通用弹窗 ============ */
   .modal-overlay {
     position: fixed; inset: 0; background: #0b0914; z-index: 1000;
     display: flex; align-items: center; justify-content: center;
@@ -299,7 +358,8 @@
     color: #fff; width: 44px; height: 44px; border-radius: 50%; font-size: 20px;
     display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(10px);
   }
-  /* 提示与悬浮按钮 */
+
+  /* 提示 */
   .toast {
     position: fixed; left: 50%; top: 10%; z-index: 9999; padding: 14px 28px; border-radius: 20px;
     background: rgba(255, 215, 0, 0.95); color: #111; font-size: 15px; font-weight: 800; opacity: 0;
@@ -309,20 +369,6 @@
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
   .falling-emoji { position: fixed; top: -50px; z-index: 9999; pointer-events: none; animation: fallDown linear forwards; }
   @keyframes fallDown { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(105vh) rotate(360deg); opacity: 0; } }
-
-  /* 一级页面悬浮音乐按钮 */
-  .music-btn {
-    position: fixed; bottom: 24px; right: 24px; width: 50px; height: 50px; border-radius: 50%;
-    background: #fff; border: 2px solid #FFE066; box-shadow: 0 6px 16px rgba(255, 193, 7, 0.4);
-    font-size: 22px; display: flex; align-items: center; justify-content: center; cursor: pointer;
-    z-index: 999; transition: transform 0.2s, background 0.3s; outline: none; -webkit-tap-highlight-color: transparent;
-  }
-  .music-btn:active { transform: scale(0.9); }
-  .music-btn.playing { background: linear-gradient(135deg, #FFE066 0%, #FFB300 100%); border-color: transparent; animation: spin 4s linear infinite; }
-  @keyframes spin { 100% { transform: rotate(360deg); } }
-  
-  /* 隐藏悬浮按钮（在二级页面时使用播放器内部按钮） */
-  .music-btn.hidden { display: none; }
 
 </style>
 </head>
@@ -362,9 +408,11 @@
     <span style="--x:95%; --d:3.7s; --s:1.1">⭐</span>
   </div>
   <div class="side-text">里边内容更多😋</div>
-    <div class="lv1-inner">
+
+  <div class="lv1-inner">
     <p class="name">黄婉俊怡</p>
     <h1 class="big">生日快乐</h1>
+    
     <div class="cd-wrap">
       <p class="cd-label">距离生日还有</p>
       <div class="cd-row">
@@ -374,7 +422,23 @@
         <div class="cd-item"><span id="cdS">--</span><small>秒</small></div>
       </div>
     </div>
+
     <button class="enter-btn" id="enterBtn">加载中…</button>
+    <p class="wait-text">等待倒计时结束后开启</p>
+    <!-- 一级页面专属音乐播放器 -->
+    <div class="music-player-lv1">
+      <div class="music-disc-lv1" id="lv1Disc"></div>
+      <div class="music-info-lv1">
+        <div class="music-name-lv1" id="lv1Name">专属情歌 1</div>
+        <div class="music-status-lv1" id="lv1Status">共 3 首音乐</div>
+      </div>
+      <div class="music-controls-lv1">
+        <button class="mc-btn-lv1" id="lv1Prev">⏮</button>
+        <button class="mc-btn-lv1 play-main-lv1" id="lv1Play">▶</button>
+        <button class="mc-btn-lv1" id="lv1Next">⏭</button>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -393,6 +457,7 @@
       <h1 class="lv2-title">生日快乐</h1>
     </div>
     
+    <!-- 二级页面播放器 -->
     <div class="music-player">
       <div class="music-disc" id="musicDisc"></div>
       <div class="music-info">
@@ -427,8 +492,7 @@
   </div>
 </section>
 
-<!-- ==================== 所有弹窗与全屏层 ==================== -->
-<div class="modal-overlay" id="welcomeModal">
+<!-- ==================== 所有弹窗与全屏层 ==================== --><div class="modal-overlay" id="welcomeModal">
   <div class="modal-card" style="text-align:center;">
     <h3>寻宝提示 💎</h3>
     <p style="margin-top: 20px; font-size: 16px; color: #fff; font-weight: bold; letter-spacing: 1px;">
@@ -454,13 +518,14 @@
       <button class="fs-btn" id="fsBtn">⛶</button>
     </div>
     <div class="album-grid">
-      <div class="album-item"><img src="https://picsum.photos/400/400?random=1"></div>
-      <div class="album-item"><img src="https://picsum.photos/400/400?random=2"></div>
-      <div class="album-item"><img src="https://picsum.photos/400/400?random=3"></div>
-      <div class="album-item"><img src="https://picsum.photos/400/400?random=4"></div>
+      <div class="album-item"><img src="./photo.1jpg=照片1"></div>
+      <div class="album-item"><img src="./photo.2jpg=照片2"></div>
+      <div class="album-item"><img src="./photo.3jpg=照片3"></div>
+      <div class="album-item"><img src="./photo.4jpg=照片4"></div>
     </div>
   </div>
 </div>
+
 <div class="modal-overlay" id="scratchModal">
   <div class="modal-card" style="text-align:center;">
     <h3>专属惊喜</h3>
@@ -492,9 +557,6 @@
   <button id="closeFullscreenBtn">✕</button>
 </div>
 
-<!-- 悬浮音乐按钮 (用于第一级页面) -->
-<button class="music-btn" id="musicBtn" aria-label="播放/暂停音乐">🎵</button>
-
 <script>
   // ================= 页面切换与全局状态 =================
   var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
@@ -504,13 +566,6 @@
       s.classList.toggle('active', on);
       if (on) s.scrollTop = 0;
     });
-    // 在二级页面时，隐藏一级页面的右下角悬浮按钮，因为二级页面有自己的播放器
-    var floatBtn = document.getElementById('musicBtn');
-    if (id === 'screen-lv2') {
-      floatBtn.classList.add('hidden');
-    } else {
-      floatBtn.classList.remove('hidden');
-    }
   }
 
   // ================= 身份验证 =================
@@ -547,6 +602,7 @@
   gateInput.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.keyCode === 13) checkGate();
   });
+
   // ================= 提示条 =================
   var toastEl = document.getElementById('toast');
   var toastTimer = null;
@@ -583,21 +639,17 @@
   var cdS = document.getElementById('cdS');
   var enterBtn = document.getElementById('enterBtn');
 
-  // 更新了 KEY 防止旧时间残留
-  var UNLOCK_KEY = 'hb_unlock_ts_thursday'; 
+  var UNLOCK_KEY = 'hb_unlock_ts_thursday_final'; 
   var unlocked = false;
   var started  = false;
   var clickCount = 0; 
 
-  /* 下周四 0:00 的时间戳（已过则顺延至下周四） */
+  /* 下周四 0:00 的时间戳 */
   function nextThursdayUnlock() {
     var now = new Date();
     var t = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
-    var add = (4 - t.getDay() + 7) % 7; // 4 是星期四
-    // 如果今天是周四，且当前时间已经过了 0 点，顺延到下周四
-    if (add === 0 && now.getTime() >= t.getTime()) {
-      add = 7;
-    }
+    var add = (4 - t.getDay() + 7) % 7; 
+    if (add === 0 && now.getTime() >= t.getTime()) add = 7;
     t.setDate(t.getDate() + add);
     return t.getTime();
   }
@@ -620,14 +672,12 @@
     return t;
   }
 
-  function next17BdayTs() {
-    var now = new Date();
-    var y = now.getFullYear();
-    var t = new Date(y, 11, 17, 0, 0, 0, 0).getTime();
-    if (t <= Date.now()) t = new Date(y + 1, 11, 17, 0, 0, 0, 0).getTime();
-    return t;
-  }
-
+    
+function next17BdayTs() {
+  // 固定为 2027年11月17日 0:00 
+  // 注意：JS中月份从0开始，10 代表 11月
+  return new Date(2027, 10, 17, 0, 0, 0, 0).getTime();
+}
   function pad(n) { return n < 10 ? '0' + n : String(n); }
 
   function startTimers() {
@@ -640,8 +690,7 @@
 
     function render() {
       var now = Date.now();
-
-      // 一级页面：生日倒计时
+            // 一级页面：生日倒计时
       var diff = Math.max(0, bdayTs - now);
       cdD.textContent = Math.floor(diff / 86400000);
       cdH.textContent = pad(Math.floor(diff % 86400000 / 3600000));
@@ -675,14 +724,15 @@
     render();
     setInterval(render, 1000);
   }
-    /* 解锁按钮点击防急循环提示 */
+
+  /* 解锁按钮点击防急循环提示 */
   enterBtn.addEventListener('click', function () {
     if (!unlocked) { 
       clickCount++;
       var step = (clickCount - 1) % 3 + 1;
-      if (step === 1) showToast('别急嘛');
-      else if (step === 2) showToast('没用的');
-      else if (step === 3) showToast('黄婉犟/.');
+      if (step === 1) showToast('时间还没到哦');
+      else if (step === 2) showToast('别急嘛');
+      else if (step === 3) showToast('๐·°(৹˃ᗝ˂৹)°·๐');
       return; 
     }
     show('screen-lv2');
@@ -725,8 +775,7 @@
       if (greetCount > 20) greetCount = 4; 
     }
   });
-
-  // 右下角小星星彩蛋
+    // 右下角小星星彩蛋
   var secretDot = document.getElementById('secretDot');
   var secretCount = 0;
   secretDot.addEventListener('click', function() {
@@ -809,8 +858,7 @@
   function stopScratch() {
     if (isDrawing) {
       isDrawing = false;
-      checkScratch
-      Progress();
+      checkScratchProgress();
     }
   }
 
@@ -826,7 +874,6 @@
     setTimeout(initScratch, 50);
   });
   document.getElementById('closeScratchBtn').addEventListener('click', function(){ closeModal('scratchModal'); });
-
   // 全屏烟花与吹蜡烛
   var fireCanvas = document.getElementById('fireworksCanvas');
   var fireCtx = fireCanvas.getContext('2d');
@@ -922,6 +969,7 @@
     fireParticles = [];
     fireCtx.clearRect(0, 0, fireCanvas.width, fireCanvas.height);
   }
+
   document.getElementById('cakeBtn').addEventListener('click', function() { openModal('cakeModal'); });
   document.getElementById('blowArea').addEventListener('click', blowCandle);
   document.getElementById('blowBtn').addEventListener('click', blowCandle);
@@ -930,9 +978,9 @@
 
   // ================= 全局音乐播放器逻辑 =================
   const playlist = [
-    { name: '专属情歌 1', src: './music1.mp3' },
-    { name: '专属情歌 2', src: './music2.mp3' },
-    { name: '专属情歌 3', src: './music3.mp3' }
+    { name: '周杰伦 生日快乐', src: './music2.mp3' },
+    { name: '格格 生日快乐', src: './music1.mp3' },
+    { name: '潮汐', src: './music3.mp3' }
   ];
 
   let currentSongIndex = 0;
@@ -940,10 +988,15 @@
   let isAudioLoaded = false;
 
   const audio = document.getElementById('bgm');
-  
-  // 一级页面悬浮按钮
-  const floatBtn = document.getElementById('musicBtn');
-  // 二级页面内部播放器按钮
+    // 一级页面播放器元素
+  const lv1Play = document.getElementById('lv1Play');
+  const lv1Prev = document.getElementById('lv1Prev');
+  const lv1Next = document.getElementById('lv1Next');
+  const lv1Name = document.getElementById('lv1Name');
+  const lv1Status = document.getElementById('lv1Status');
+  const lv1Disc = document.getElementById('lv1Disc');
+
+  // 二级页面播放器元素
   const playBtn = document.getElementById('playBtn');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
@@ -951,6 +1004,9 @@
   const musicStatus = document.getElementById('musicStatus');
   const musicDisc = document.getElementById('musicDisc');
 
+  // 初始化名字
+  lv1Name.textContent = playlist[0].name;
+  lv1Status.textContent = "共 " + playlist.length + " 首音乐";
   musicName.textContent = playlist[0].name;
   musicStatus.textContent = "共 " + playlist.length + " 首音乐";
 
@@ -958,6 +1014,7 @@
     const song = playlist[currentSongIndex];
     audio.src = song.src;
     isAudioLoaded = true;
+    lv1Name.textContent = song.name;
     musicName.textContent = song.name;
   }
 
@@ -969,7 +1026,6 @@
     if (p && typeof p.catch === 'function') {
       p.catch(function (err) {
         console.warn('自动播放被拦截:', err);
-        // 拦截不影响悬浮按钮手动点击
       });
     }
   }
@@ -980,8 +1036,10 @@
     if (isPlaying) {
       audio.pause();
     } else {
+      lv1Status.textContent = "加载中...";
       musicStatus.textContent = "加载中...";
       audio.play().catch(err => {
+        lv1Status.textContent = "加载失败";
         musicStatus.textContent = "加载失败";
       });
     }
@@ -996,23 +1054,29 @@
     isPlaying = false;
     audio.pause();
     loadCurrentSong();
+    lv1Status.textContent = "加载中...";
     musicStatus.textContent = "加载中...";
     audio.play().catch(() => {});
   }
 
-  // 绑定按钮事件
+  // 绑定一级页面按钮
+  lv1Play.addEventListener('click', togglePlay);
+  lv1Prev.addEventListener('click', () => changeSong(-1));
+  lv1Next.addEventListener('click', () => changeSong(1));
+
+  // 绑定二级页面按钮
   playBtn.addEventListener('click', togglePlay);
-  floatBtn.addEventListener('click', togglePlay);
   prevBtn.addEventListener('click', () => changeSong(-1));
   nextBtn.addEventListener('click', () => changeSong(1));
 
   // 统一同步音频状态到两个UI
   audio.addEventListener('play', () => {
     isPlaying = true;
-    // 同步悬浮按钮
-    floatBtn.textContent = '⏸️';
-    floatBtn.classList.add('playing');
-    // 同步内部面板
+    // 一级 UI
+    lv1Play.textContent = '⏸';
+    lv1Disc.classList.add('playing');
+    lv1Status.textContent = "正在播放";
+    // 二级 UI
     playBtn.textContent = '⏸';
     musicDisc.classList.add('playing');
     musicStatus.textContent = "正在播放";
@@ -1020,26 +1084,40 @@
 
   audio.addEventListener('pause', () => {
     isPlaying = false;
-    // 同步悬浮按钮
-    floatBtn.textContent = '🎵';
-    floatBtn.classList.remove('playing');
-    // 同步内部面板
+    // 一级 UI
+    lv1Play.textContent = '▶';
+    lv1Disc.classList.remove('playing');
+    lv1Status.textContent = "已暂停";
+    // 二级 UI
     playBtn.textContent = '▶';
     musicDisc.classList.remove('playing');
     musicStatus.textContent = "已暂停";
   });
 
-  audio.addEventListener('waiting', () => { musicStatus.textContent = "缓冲中..."; });
-  audio.addEventListener('canplay', () => { if (isPlaying) musicStatus.textContent = "正在播放"; });
+  audio.addEventListener('waiting', () => { 
+    lv1Status.textContent = "缓冲中..."; 
+    musicStatus.textContent = "缓冲中..."; 
+  });
+  
+  audio.addEventListener('canplay', () => { 
+    if (isPlaying) {
+      lv1Status.textContent = "正在播放";
+      musicStatus.textContent = "正在播放"; 
+    }
+  });
+  
   audio.addEventListener('ended', () => { changeSong(1); });
+  
   audio.addEventListener('error', () => {
-    musicStatus.textContent = "路径错误/加载失败";
+    lv1Status.textContent = "加载失败";
+    musicStatus.textContent = "加载失败";
     isPlaying = false;
+    lv1Play.textContent = '▶';
+    lv1Disc.classList.remove('playing');
     playBtn.textContent = '▶';
     musicDisc.classList.remove('playing');
-    floatBtn.textContent = '🎵';
-    floatBtn.classList.remove('playing');
   });
+
 </script>
 </body>
 </html>
